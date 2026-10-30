@@ -1,0 +1,61 @@
+#!/bin/sh
+#
+# @name MI Drone (Custom Quadcopter)
+#
+# @type Quadrotor
+#
+# @maintainer Antonio Montero Diaz
+#
+# Digital model of the TFG drone (UMA). Gazebo model lives in
+# AUTONOMUS_DRONE_PX4_SELF_DESIGN/simulation/models/mi_drone.
+#
+
+. ${R}etc/init.d/rc.mc_defaults
+
+PX4_SIMULATOR=${PX4_SIMULATOR:=gz}
+PX4_GZ_WORLD=${PX4_GZ_WORLD:=default}
+PX4_SIM_MODEL=${PX4_SIM_MODEL:=mi_drone}
+
+param set-default SIM_GZ_EN 1
+
+param set-default CA_AIRFRAME 0
+param set-default CA_ROTOR_COUNT 4
+
+# Motor positions in body FRD frame, measured on the CAD model: motors at
+# (+-122.8, +-122.8) mm, i.e. 347 mm motor-to-motor diagonal.
+# KM = yaw moment / thrust of the 5 in tri-blade props (positive = CCW).
+param set-default CA_ROTOR0_PX 0.1228
+param set-default CA_ROTOR0_PY 0.1228
+param set-default CA_ROTOR0_KM 0.014
+
+param set-default CA_ROTOR1_PX -0.1228
+param set-default CA_ROTOR1_PY -0.1228
+param set-default CA_ROTOR1_KM 0.014
+
+param set-default CA_ROTOR2_PX 0.1228
+param set-default CA_ROTOR2_PY -0.1228
+param set-default CA_ROTOR2_KM -0.014
+
+param set-default CA_ROTOR3_PX -0.1228
+param set-default CA_ROTOR3_PY 0.1228
+param set-default CA_ROTOR3_KM -0.014
+
+param set-default SIM_GZ_EC_FUNC1 101
+param set-default SIM_GZ_EC_FUNC2 102
+param set-default SIM_GZ_EC_FUNC3 103
+param set-default SIM_GZ_EC_FUNC4 104
+
+# Motor speed range in rad/s: ~15 % idle up to the BR2205 loaded maximum
+param set-default SIM_GZ_EC_MIN1 400
+param set-default SIM_GZ_EC_MIN2 400
+param set-default SIM_GZ_EC_MIN3 400
+param set-default SIM_GZ_EC_MIN4 400
+
+param set-default SIM_GZ_EC_MAX1 2700
+param set-default SIM_GZ_EC_MAX2 2700
+param set-default SIM_GZ_EC_MAX3 2700
+param set-default SIM_GZ_EC_MAX4 2700
+
+# Hover: m*g/4 = k*w^2 -> w = 1040 rad/s -> (1040 - 400) / (2700 - 400) = 0.28
+param set-default MPC_THR_HOVER 0.28
+param set-default NAV_DLL_ACT 2
